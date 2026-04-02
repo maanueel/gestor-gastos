@@ -109,3 +109,14 @@ function exportar() {
 
 document.getElementById('f-fecha').value = new Date().toISOString().split('T')[0];
 cargarDatos();
+
+// Menú hamburguesa móvil
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+  document.getElementById('menu-overlay').classList.toggle('open');
+}
+
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('menu-overlay').classList.remove('open');
+}

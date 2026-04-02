@@ -28,25 +28,27 @@
   <button class="export-btn" onclick="exportar()">⬇ Exportar Excel</button>
 </div>
 
-<!-- BOTTOM NAV (móvil) -->
-<nav class="bottom-nav">
-  <a class="bnav-item active" onclick="showSection('dashboard', this)">
-    <span class="bnav-icon">▦</span>
-    <span class="bnav-label">Inicio</span>
-  </a>
-  <a class="bnav-item" onclick="showSection('agregar', this)">
-    <span class="bnav-icon">＋</span>
-    <span class="bnav-label">Agregar</span>
-  </a>
-  <a class="bnav-item" onclick="showSection('historial', this)">
-    <span class="bnav-icon">≡</span>
-    <span class="bnav-label">Historial</span>
-  </a>
-  <a class="bnav-item" onclick="exportar()">
-    <span class="bnav-icon">⬇</span>
-    <span class="bnav-label">Excel</span>
-  </a>
-</nav>
+<!-- TOPBAR (móvil) -->
+<div class="topbar">
+  <div class="logo">
+    <span class="logo-icon">◈</span>
+    <span>FinanceOS</span>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- MENÚ MÓVIL DESPLEGABLE -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-inner">
+    <a class="mmenu-item" onclick="showSection('dashboard', this); closeMenu()">▦ Dashboard</a>
+    <a class="mmenu-item" onclick="showSection('agregar', this); closeMenu()">＋ Nueva entrada</a>
+    <a class="mmenu-item" onclick="showSection('historial', this); closeMenu()">≡ Historial</a>
+    <a class="mmenu-item" onclick="exportar(); closeMenu()">⬇ Exportar Excel</a>
+  </div>
+</div>
+<div class="menu-overlay" id="menu-overlay" onclick="closeMenu()"></div>
 
 <main class="content">
 
@@ -137,7 +139,6 @@
       <button class="btn-limpiar" onclick="confirmarLimpiar()">🗑 Limpiar todo</button>
     </div>
 
-    <!-- Modal confirmación -->
     <div id="modal" class="modal-overlay" style="display:none">
       <div class="modal">
         <p>¿Estás seguro que deseas eliminar <strong>todas</strong> las transacciones?</p>
