@@ -26,7 +26,7 @@ contador = 1
 
 @app.get("/")
 def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.post("/transaccion")
 def agregar(t: Transaccion):
