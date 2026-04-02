@@ -1,10 +1,10 @@
 const API = '';
 
-function showSection(id) {
+function showSection(id, el) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item, .bnav-item').forEach(n => n.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  event.currentTarget.classList.add('active');
+  if (el) el.classList.add('active');
   if (id === 'dashboard' || id === 'historial') cargarDatos();
 }
 
@@ -12,14 +12,23 @@ function fmt(n) {
   return 'Q ' + parseFloat(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-function fila(t) {
+function fila(t, cols) {
+  const monto = `<td style="font-weight:600;color:${t.tipo==='ingreso'?'var(--green)':'var(--red)'}">${fmt(t.monto)}</td>`;
+  const del = `<td><button class="btn-del" onclick="eliminar(${t.id})">✕</button></td>`;
+  if (cols === 'corto') {
+    return `<tr>
+      <td>${t.fecha}</td>
+      <td>${t.descripcion}</td>
+      <td><span class="badge badge-${t.tipo}">${t.tipo}</span></td>
+      ${monto}${del}
+    </tr>`;
+  }
   return `<tr>
     <td>${t.fecha}</td>
     <td>${t.descripcion}</td>
     <td>${t.categoria}</td>
     <td><span class="badge badge-${t.tipo}">${t.tipo}</span></td>
-    <td style="font-weight:600;color:${t.tipo==='ingreso'?'var(--green)':'var(--red)'}">${fmt(t.monto)}</td>
-    <td><button class="btn-del" onclick="eliminar(${t.id})">✕</button></td>
+    ${monto}${del}
   </tr>`;
 }
 
@@ -33,15 +42,19 @@ async function cargarDatos() {
 
   document.getElementById('total-ingresos').textContent = fmt(bal.ingresos);
   document.getElementById('total-gastos').textContent = fmt(bal.gastos);
-  document.getElementById('total-balance').textContent = fmt(bal.balance);
-  document.getElementById('total-balance').style.color =
-    bal.balance >= 0 ? 'var(--green)' : 'var(--red)';
+  const balEl = document.getElementById('total-balance');
+  balEl.textContent = fmt(bal.balance);
+  balEl.style.color = bal.balance >= 0 ? 'var(--green)' : 'var(--red)';
 
   const recientes = [...txs].reverse().slice(0, 8);
-  document.getElementById('tabla-recientes').innerHTML = recientes.map(fila).join('');
+  document.getElementById('tabla-recientes').innerHTML =
+    recientes.length ? recientes.map(t => fila(t, 'corto')).join('') :
+    '<tr><td colspan="5" style="text-align:center;color:var(--text2);padding:24px">Sin transacciones</td></tr>';
 
   const hist = document.getElementById('tabla-historial');
-  if (hist) hist.innerHTML = [...txs].reverse().map(fila).join('');
+  if (hist) hist.innerHTML =
+    txs.length ? [...txs].reverse().map(t => fila(t, 'largo')).join('') :
+    '<tr><td colspan="6" style="text-align:center;color:var(--text2);padding:24px">Sin transacciones</td></tr>';
 }
 
 async function guardar() {
@@ -76,11 +89,23 @@ async function eliminar(id) {
   cargarDatos();
 }
 
+function confirmarLimpiar() {
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function cerrarModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+async function limpiarTodo() {
+  await fetch(API + '/transacciones/todas', { method: 'DELETE' });
+  cerrarModal();
+  cargarDatos();
+}
+
 function exportar() {
   window.location.href = API + '/exportar';
 }
 
-// Fecha de hoy por defecto
 document.getElementById('f-fecha').value = new Date().toISOString().split('T')[0];
-
 cargarDatos();
