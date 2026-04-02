@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestor de Gastos</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">
+    <span class="logo-icon">◈</span>
+    <span>FinanceOS</span>
+  </div>
+  <nav>
+    <a class="nav-item active" onclick="showSection('dashboard')">
+      <span>▦</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="showSection('agregar')">
+      <span>＋</span> Nueva entrada
+    </a>
+    <a class="nav-item" onclick="showSection('historial')">
+      <span>≡</span> Historial
+    </a>
+  </nav>
+  <button class="export-btn" onclick="exportar()">⬇ Exportar Excel</button>
+</div>
+
+<main class="content">
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section active">
+    <h1>Dashboard</h1>
+    <div class="cards">
+      <div class="card card-green">
+        <p class="card-label">Ingresos totales</p>
+        <p class="card-value" id="total-ingresos">Q 0.00</p>
+      </div>
+      <div class="card card-red">
+        <p class="card-label">Gastos totales</p>
+        <p class="card-value" id="total-gastos">Q 0.00</p>
+      </div>
+      <div class="card card-blue">
+        <p class="card-label">Balance</p>
+        <p class="card-value" id="total-balance">Q 0.00</p>
+      </div>
+    </div>
+
+    <div class="recent-box">
+      <h2>Últimas transacciones</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tabla-recientes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NUEVA ENTRADA -->
+  <section id="agregar" class="section">
+    <h1>Nueva entrada</h1>
+    <div class="form-box">
+      <div class="form-grid">
+        <div class="field">
+          <label>Descripción</label>
+          <input id="f-desc" type="text" placeholder="Ej: Salario mensual">
+        </div>
+        <div class="field">
+          <label>Monto (Q)</label>
+          <input id="f-monto" type="number" placeholder="0.00" step="0.01">
+        </div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="f-tipo">
+            <option value="ingreso">Ingreso</option>
+            <option value="gasto">Gasto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Categoría</label>
+          <select id="f-categoria">
+            <option>Salario</option>
+            <option>Freelance</option>
+            <option>Alimentación</option>
+            <option>Transporte</option>
+            <option>Servicios</option>
+            <option>Entretenimiento</option>
+            <option>Salud</option>
+            <option>Educación</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fecha</label>
+          <input id="f-fecha" type="date">
+        </div>
+      </div>
+      <button class="btn-guardar" onclick="guardar()">Guardar transacción</button>
+      <p id="msg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section id="historial" class="section">
+    <h1>Historial completo</h1>
+    <div class="recent-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tabla-historial"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
